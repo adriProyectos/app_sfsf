@@ -1,0 +1,83 @@
+<mvc:View
+    controllerName="pedidos.controller.Main"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    core:require="{
+		formatter: 'pedidos/model/formatter'
+	}"
+>
+    <Page
+        title="{i18n>appTitle}"
+        id="page"
+    >
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <Input
+                    id="customerFilter"
+                    placeholder="Buscar por cliente (SoldToParty)"
+                />
+                <Button
+                    text="Buscar"
+                    press="onSearch"
+                    type="Emphasized"
+                />
+                <Input
+                    id="id"
+                    placeholder="ID"
+                />
+                <Input
+                    id="orderNumber"
+                    placeholder="Pedido"
+                />
+                <Input
+                    id="customer"
+                    placeholder="Cliente"
+                />
+                <Input
+                    id="status"
+                    placeholder="Tipo"
+                />
+                <Input
+                    id="totalAmount"
+                    placeholder="Precio"
+                />
+                <Button text="Crear pedido" press="onCreateOrder"/>
+            </VBox>
+            <Table
+                id="ordersTable"
+                items="{/SalesOrders}"
+            >
+                <columns>
+                    <Column>
+                        <Text text="Pedido" />
+                    </Column>
+                    <Column>
+                        <Text text="Fecha creación" />
+                    </Column>
+                    <Column>
+                        <Text text="Importe neto" />
+                    </Column>
+                    <Column>
+                        <Text text="Moneda" />
+                    </Column>
+                    <Column>
+                        <Text text="Pedido cliente" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{SalesOrder}" />
+                            <Text text="{CreationDate}" />
+                            <Text text="{TotalNetAmount}" />
+                            <Text text="{TransactionCurrency}" />
+                            <Text text="{PurchaseOrderByCustomer}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>
