@@ -3,10 +3,6 @@
     displayBlock="true"
     xmlns="sap.m"
     xmlns:mvc="sap.ui.core.mvc"
-    xmlns:core="sap.ui.core"
-    core:require="{
-		formatter: 'pedidos/model/formatter'
-	}"
 >
     <Page
         title="{i18n>appTitle}"
@@ -14,66 +10,63 @@
     >
         <content>
             <VBox class="sapUiSmallMargin">
-                <Input
-                    id="customerFilter"
-                    placeholder="Buscar por cliente (SoldToParty)"
-                />
-                <Button
-                    text="Buscar"
-                    press="onSearch"
-                    type="Emphasized"
-                />
-                <Input
-                    id="id"
-                    placeholder="ID"
-                />
-                <Input
-                    id="orderNumber"
-                    placeholder="Pedido"
-                />
-                <Input
-                    id="customer"
-                    placeholder="Cliente"
-                />
-                <Input
-                    id="status"
-                    placeholder="Tipo"
-                />
-                <Input
-                    id="totalAmount"
-                    placeholder="Precio"
-                />
-                <Button text="Crear pedido" press="onCreateOrder"/>
+                <!-- El filtro no se aplica aquí en la vista: onSearch() en el controlador
+                     envía $filter al backend (operationMode: Server en manifest.json) -->
+                <HBox alignItems="Center">
+                    <Input
+                        id="userFilter"
+                        placeholder="{i18n>searchPlaceholder}"
+                        width="20rem"
+                        class="sapUiSmallMarginEnd"
+                    />
+                    <Button
+                        text="{i18n>searchButton}"
+                        press="onSearch"
+                        type="Emphasized"
+                    />
+                </HBox>
             </VBox>
+            <!-- Binding a la entidad Users del servicio CAP (/odata/v4/sd/Users).
+                 Los datos vienen de SuccessFactors a través de sd-service.js -->
             <Table
-                id="ordersTable"
-                items="{/SalesOrders}"
+                id="usersTable"
+                items="{/Users}"
+                growing="true"
+                growingThreshold="20"
             >
                 <columns>
                     <Column>
-                        <Text text="Pedido" />
+                        <Text text="{i18n>colUserId}" />
                     </Column>
                     <Column>
-                        <Text text="Fecha creación" />
+                        <Text text="{i18n>colFullName}" />
                     </Column>
                     <Column>
-                        <Text text="Importe neto" />
+                        <Text text="{i18n>colEmail}" />
                     </Column>
                     <Column>
-                        <Text text="Moneda" />
+                        <Text text="{i18n>colDepartment}" />
                     </Column>
                     <Column>
-                        <Text text="Pedido cliente" />
+                        <Text text="{i18n>colDivision}" />
+                    </Column>
+                    <Column>
+                        <Text text="{i18n>colTitle}" />
+                    </Column>
+                    <Column>
+                        <Text text="{i18n>colStatus}" />
                     </Column>
                 </columns>
                 <items>
                     <ColumnListItem>
                         <cells>
-                            <Text text="{SalesOrder}" />
-                            <Text text="{CreationDate}" />
-                            <Text text="{TotalNetAmount}" />
-                            <Text text="{TransactionCurrency}" />
-                            <Text text="{PurchaseOrderByCustomer}" />
+                            <Text text="{userId}" />
+                            <Text text="{defaultFullName}" />
+                            <Text text="{email}" />
+                            <Text text="{department}" />
+                            <Text text="{division}" />
+                            <Text text="{title}" />
+                            <Text text="{status}" />
                         </cells>
                     </ColumnListItem>
                 </items>

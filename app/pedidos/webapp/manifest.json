@@ -58,7 +58,7 @@
 					"synchronizationMode": "None",
 					"operationMode": "Server",
 					"autoExpandSelect": true,
-					"earlyRequests": false
+					"earlyRequests": true
 				}
 			},
 			"i18n": {

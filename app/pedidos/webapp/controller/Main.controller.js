@@ -1,43 +1,32 @@
-sap.ui.define(["./BaseController", "sap/m/MessageBox"], function (BaseController) {
+sap.ui.define([
+	"./BaseController",
+	"sap/ui/model/Filter",
+	"sap/ui/model/FilterOperator"
+], function (BaseController, Filter, FilterOperator) {
 	"use strict";
 
 	return BaseController.extend("pedidos.controller.Main", {
 
-		onCreateOrder: function () {
-			const oModel = this.getView().getModel();
-			const oListBinding = oModel.bindList("/SalesOrders");
-
-			oListBinding.create({
-				ID: this.byId("id").getValue(),
-				orderNumber: this.byId("orderNumber").getValue(),
-				customer: this.byId("customer").getValue(),
-				status: this.byId("status").getValue(),
-				totalAmount: parseFloat(this.byId("totalAmount").getValue())
-			});
-
-			// Limpiar inputs
-			this.byId("id").setValue("");
-			this.byId("orderNumber").setValue("");
-			this.byId("customer").setValue("");
-			this.byId("status").setValue("");
-			this.byId("totalAmount").setValue("");
-
-			// Refrescar tabla
-			oModel.refresh();
-		},
-
+		// Cuando el usuario pulsa “Buscar”, UI5 genera un $filter OData y lo envía al backend.
+		// CAP reenvía esa consulta a SuccessFactors. Por eso solo usamos campos filtrables en SFSF.
 		onSearch: function () {
-			const sValue = this.byId("customerFilter").getValue();
-			const oTable = this.byId("ordersTable");
-			const oBinding = oTable.getBinding("items");
+			const sValue = this.byId("userFilter").getValue();
+			const oBinding = this.byId("usersTable").getBinding("items");
 
 			if (sValue) {
-				const oFilter = new sap.ui.model.Filter(
-					"SoldToParty",
-					sap.ui.model.FilterOperator.Contains,
-					sValue
-				);
-				oBinding.filter([oFilter]);
+				// OR entre campos: si coincide con cualquiera (userId, username, department o division) se devuelve.
+				// Campos como defaultFullName/email no son filtrables en el EDMX, y pueden dar error 502.
+				oBinding.filter([
+					new Filter({
+						filters: [
+							new Filter("userId", FilterOperator.Contains, sValue),
+							new Filter("username", FilterOperator.Contains, sValue),
+							new Filter("department", FilterOperator.Contains, sValue),
+							new Filter("division", FilterOperator.Contains, sValue)
+						],
+						and: false
+					})
+				]);
 			} else {
 				oBinding.filter([]);
 			}

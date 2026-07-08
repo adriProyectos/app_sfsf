@@ -1,8 +1,20 @@
-// using sd from '../db/schema';
-
-using {API_SALES_ORDER_SRV as ext} from './external/API_SALES_ORDER_SRV';
-
+using {SFSF_ODATA_V2 as ext} from './external/SFSF_ODATA_V2';
 
 service SDService {
-    entity SalesOrders as projection on ext.SalesOrder
+    @readonly
+    entity Users as select from ext.User {
+        key userId,
+            username,
+            defaultFullName,
+            firstName,
+            lastName,
+            email,
+            department,
+            division,
+            title,
+            status,
+            city,
+            country,
+            hireDate
+    };
 }
